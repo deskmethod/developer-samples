@@ -1,0 +1,8 @@
+{
+  "id": "acme/pay",
+  "name": "Acme Pay",
+  "version": "1.0.0",
+  "type": "gateways",
+  "driver": "Modules\\Acme\\Pay\\AcmePayGateway",
+  "requires": { "core": "^0.1", "api": "^1" }
+}

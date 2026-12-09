@@ -1,0 +1,8 @@
+{
+  "id": "acme/registrar",
+  "name": "Acme Registrar",
+  "version": "1.0.0",
+  "type": "registrars",
+  "driver": "Modules\\Acme\\Registrar\\AcmeRegistrar",
+  "requires": { "core": "^0.1", "api": "^1" }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/dns",
+  "name": "Acme DNS",
+  "version": "1.0.0",
+  "type": "dns",
+  "driver": "Modules\\Acme\\Dns\\AcmeDnsDriver",
+  "requires": { "core": "^0.1", "api": "^1" }
+}

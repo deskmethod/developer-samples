@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/vps",
+  "name": "Acme VPS",
+  "version": "1.0.0",
+  "type": "servers",
+  "driver": "Modules\\Acme\\Vps\\VpsDriver",
+  "requires": { "core": "^0.1", "api": "^1" }
+}
