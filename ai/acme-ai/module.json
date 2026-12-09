@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/ai",
+  "name": "Acme AI",
+  "version": "1.0.0",
+  "type": "ai",
+  "driver": "Modules\\Acme\\Ai\\AcmeAiProvider",
+  "requires": { "core": "^0.1", "api": "^1" }
+}

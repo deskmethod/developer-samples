@@ -4,7 +4,6 @@ namespace Modules\Acme\Pay;
 
 use App\Domain\Billing\Models\GatewayConnection;
 use App\Platform\Contracts\HandlesPaymentReturns;
-use App\Platform\Gateways\GatewayCapabilities;
 use App\Platform\Gateways\GatewayConfigField;
 use App\Platform\Gateways\GatewayFlow;
 use App\Platform\Gateways\PaymentAttempt;
@@ -26,7 +25,6 @@ class AcmePayGateway extends AbstractGateway implements HandlesPaymentReturns
             ],
             'rails' => [PaymentRail::Card],
             'flow' => GatewayFlow::Redirect,
-            'capabilities' => new GatewayCapabilities(paymentOrigins: GatewayCapabilities::ORIGINS),
         ];
     }
 
