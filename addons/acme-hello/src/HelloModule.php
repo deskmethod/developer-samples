@@ -12,15 +12,16 @@ class HelloModule extends Module
 {
     public function boot(): void
     {
-        app(NavRegistry::class)->registerModule('acme-hello', 'Hello', '/admin/hello', 'Sparkles', permission: 'acme.hello.view');
-        app(ClientNav::class)->register('Hello', '/hello');
+        app(NavRegistry::class)->registerModule('acme-hello', 'Hello', '/admin/x/acme/hello', 'Sparkles', permission: 'acme.hello.view');
+        app(ClientNav::class)->register('Hello', '/x/acme/hello');
 
-        Route::middleware(['web', 'auth:staff', 'can:acme.hello.view'])->prefix('admin')->group(function () {
-            Route::get('hello', fn () => Inertia::render('module/acme/hello/admin/Index', ['message' => 'Hello, staff']));
+        $this->adminRoutes(function () {
+            Route::get('/', fn () => Inertia::render('module/acme/hello/admin/Index', ['message' => 'Hello, staff']))
+                ->middleware('can:acme.hello.view');
         });
 
-        Route::middleware(['web', 'auth:web'])->group(function () {
-            Route::get('hello', fn () => Inertia::render('module/acme/hello/client/Index', ['message' => 'Hello, client']));
+        $this->clientRoutes(function () {
+            Route::get('/', fn () => Inertia::render('module/acme/hello/client/Index', ['message' => 'Hello, client']));
         });
     }
 

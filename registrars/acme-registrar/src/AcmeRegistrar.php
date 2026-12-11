@@ -9,8 +9,8 @@ use App\Platform\Registrars\Dto\RegisterRequest;
 use App\Platform\Registrars\Dto\RenewRequest;
 use App\Platform\Registrars\RegistrarConfigField;
 use App\Platform\Registrars\Support\AbstractRegistrar;
+use App\Platform\Registrars\Support\RegistrarHttp;
 use Illuminate\Http\Client\PendingRequest;
-use Illuminate\Support\Facades\Http;
 
 class AcmeRegistrar extends AbstractRegistrar
 {
@@ -47,11 +47,13 @@ class AcmeRegistrar extends AbstractRegistrar
         return OperationResult::completed($data['id'], DomainInfo::parseDate($data['expires_at']));
     }
 
+    /** Rate limit, circuit breaker and module call log per registrar connection. */
     private function api(): PendingRequest
     {
         $this->requireCredentialKeys('api_key');
 
-        return Http::baseUrl($this->sandbox() ? 'https://sandbox.acme.test/v1' : 'https://api.acme.test/v1')
+        return app(RegistrarHttp::class)->request('acme-registrar:'.($this->connection->id ?? 'default'))
+            ->baseUrl($this->sandbox() ? 'https://sandbox.acme.test/v1' : 'https://api.acme.test/v1')
             ->withToken($this->credential('api_key'));
     }
 }

@@ -11,8 +11,8 @@ use App\Platform\Gateways\PaymentRail;
 use App\Platform\Gateways\PaymentSession;
 use App\Platform\Gateways\Support\AbstractGateway;
 use App\Platform\Gateways\WebhookResult;
+use App\Platform\Http\RemoteHttp;
 use Illuminate\Http\Client\PendingRequest;
-use Illuminate\Support\Facades\Http;
 
 class AcmePayGateway extends AbstractGateway implements HandlesPaymentReturns
 {
@@ -49,9 +49,11 @@ class AcmePayGateway extends AbstractGateway implements HandlesPaymentReturns
         return new WebhookResult($payment['id'], $status, amount: $payment['amount'], currency: $payment['currency']);
     }
 
+    /** Rate limit, circuit breaker and module call log per gateway connection. */
     private function api(GatewayConnection $connection): PendingRequest
     {
-        return Http::baseUrl($connection->sandbox ? 'https://sandbox.acme.test/v1' : 'https://api.acme.test/v1')
+        return app(RemoteHttp::class)->request('acme-pay:'.$connection->id)
+            ->baseUrl($connection->sandbox ? 'https://sandbox.acme.test/v1' : 'https://api.acme.test/v1')
             ->withToken((string) $connection->credential('api_key'));
     }
 }

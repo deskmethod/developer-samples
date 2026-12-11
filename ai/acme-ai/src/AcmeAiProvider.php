@@ -8,8 +8,8 @@ use App\Platform\Ai\AiConnection;
 use App\Platform\Ai\AiConnectionTest;
 use App\Platform\Ai\AiException;
 use App\Platform\Ai\Support\AbstractAiProvider;
+use App\Platform\Http\RemoteHttp;
 use Illuminate\Http\Client\PendingRequest;
-use Illuminate\Support\Facades\Http;
 
 class AcmeAiProvider extends AbstractAiProvider
 {
@@ -39,8 +39,9 @@ class AcmeAiProvider extends AbstractAiProvider
         return new AiConnectionTest($ok, $ok ? 'Acme AI accepted the API key.' : 'Acme AI refused the API key.');
     }
 
+    /** Recorded in the module call log (scope `<driver>:<connection id>`). */
     private function api(AiConnection $connection): PendingRequest
     {
-        return Http::baseUrl('https://api.acme-ai.test/v1')->withToken((string) $connection->credential('api_key'))->timeout(120);
+        return app(RemoteHttp::class)->logged('acme-ai:'.$connection->id)->baseUrl('https://api.acme-ai.test/v1')->withToken((string) $connection->credential('api_key'))->timeout(120);
     }
 }

@@ -5,5 +5,5 @@
   "version": "1.0.0",
   "type": "ai",
   "driver": "Modules\\Acme\\Ai\\AcmeAiProvider",
-  "requires": { "core": "^0.1", "api": "^1" }
+  "requires": { "core": "^0.1", "api": "^1", "contracts": { "ai": "^1" } }
 }

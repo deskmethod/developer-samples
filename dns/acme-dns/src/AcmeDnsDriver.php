@@ -4,9 +4,9 @@ namespace Modules\Acme\Dns;
 
 use App\Platform\Dns\DnsConfigField;
 use App\Platform\Dns\Support\AbstractDnsDriver;
+use App\Platform\Http\RemoteHttp;
 use App\Platform\Registrars\DnsRecord;
 use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\Http;
 
 class AcmeDnsDriver extends AbstractDnsDriver
 {
@@ -50,7 +50,9 @@ class AcmeDnsDriver extends AbstractDnsDriver
     private function call(string $method, string $path, array $body = [], array $ignore = []): array
     {
         try {
-            $response = Http::baseUrl('https://api.acme-dns.test')
+            // Recorded in the module call log (scope `<driver>:<connection id>`).
+            $response = app(RemoteHttp::class)->logged('acme-dns:'.($this->connection->id ?? 'default'))
+                ->baseUrl('https://api.acme-dns.test')
                 ->withToken($this->credential('api_token'))
                 ->send($method, $path, ['json' => $body]);
         } catch (ConnectionException) {

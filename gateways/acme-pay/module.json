@@ -4,5 +4,5 @@
   "version": "1.0.0",
   "type": "gateways",
   "driver": "Modules\\Acme\\Pay\\AcmePayGateway",
-  "requires": { "core": "^0.1", "api": "^1" }
+  "requires": { "core": "^0.1", "api": "^1", "contracts": { "gateway": "^1" } }
 }
