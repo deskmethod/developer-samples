@@ -1,6 +1,6 @@
 # DeskMethod sample modules
 
-Minimal, working modules for [DeskMethod](https://deskmethod.com), one per module type. Each one is the code shown on its overview page at [developers.deskmethod.com](https://developers.deskmethod.com), and installs and enables as is.
+Minimal, working modules and themes for [DeskMethod](https://deskmethod.com), one per extension type. Each one is the code shown on its overview page at [developers.deskmethod.com](https://developers.deskmethod.com), and installs and enables as is.
 
 | Sample | Type | Guide |
 | --- | --- | --- |
@@ -10,6 +10,13 @@ Minimal, working modules for [DeskMethod](https://deskmethod.com), one per modul
 | [`gateways/acme-pay`](gateways/acme-pay) | Payment gateway | [Payment gateways](https://developers.deskmethod.com/module-types/payment-gateways) |
 | [`ai/acme-ai`](ai/acme-ai) | AI provider | [AI providers](https://developers.deskmethod.com/module-types/ai-providers) |
 | [`addons/acme-hello`](addons/acme-hello) | Addon module | [Addon modules](https://developers.deskmethod.com/module-types/addons) |
+| [`notifications/acme-chat`](notifications/acme-chat) | Notification channel | [Notification channels](https://developers.deskmethod.com/module-types/notification-channels) |
+| [`mail/acme-mail`](mail/acme-mail) | Mail transport | [Mail transports](https://developers.deskmethod.com/module-types/mail-transports) |
+| [`fraud/acme-fraud`](fraud/acme-fraud) | Fraud checker | [Fraud checkers](https://developers.deskmethod.com/module-types/fraud-checkers) |
+| [`reports/acme-report`](reports/acme-report) | Report | [Reports](https://developers.deskmethod.com/module-types/reports) |
+| [`addons/acme-demo-bank`](addons/acme-demo-bank) | Billing extension (bank feed) | [Billing extensions](https://developers.deskmethod.com/module-types/billing-extensions) |
+| [`addons/acme-legacy-import`](addons/acme-legacy-import) | Importer | [Importers](https://developers.deskmethod.com/module-types/importers) |
+| [`themes/acme-child`](themes/acme-child) | Client theme (child of Forma) | [Child themes](https://developers.deskmethod.com/themes/child-themes) |
 
 A driver module is `module.json` plus one driver class. An addon is `module.json` plus one module class.
 
@@ -21,6 +28,8 @@ A driver module is `module.json` plus one driver class. An addon is `module.json
    ```bash
    php artisan platform:install-module acme/vps
    ```
+
+   Themes go to `themes/<vendor>/<slug>` instead (`themes/acme-child` goes to `themes/acme/child`) and are installed from **Themes** in the admin area.
 
 3. Open **Extensions** in the admin area: the module is enabled. Driver modules then appear in the matching selector (product module, registrar, DNS provider, payment gateway or AI provider).
 

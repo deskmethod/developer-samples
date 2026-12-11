@@ -1,0 +1,17 @@
+{
+    "$schema": "https://developers.deskmethod.com/schemas/theme.schema.json",
+    "id": "acme/child",
+    "name": "Acme Child",
+    "version": "1.0.0",
+    "requires": { "core": "^0.1", "api": "^1" },
+    "extends": "forma",
+    "areas": ["client"],
+    "engine": "inertia",
+    "settings": {
+        "maintenance_title": { "type": "string", "default": "We will be back soon", "max": 120, "label": "Maintenance title" },
+        "status_url": { "type": "url", "default": "", "required": false, "label": "Status page" }
+    },
+    "admin_pages": [
+        { "id": "maintenance", "title": "Maintenance page", "component": "maintenance" }
+    ]
+}

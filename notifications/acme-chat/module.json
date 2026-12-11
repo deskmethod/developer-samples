@@ -1,0 +1,9 @@
+{
+  "id": "acme/chat",
+  "name": "Acme Chat",
+  "version": "1.0.0",
+  "description": "Sends notification rules to an Acme Chat channel through an incoming webhook.",
+  "type": "notifications",
+  "provider": "Modules\\Acme\\Chat\\AcmeChatModule",
+  "requires": { "core": "^0.1", "api": "^1", "contracts": { "notification": "^1" } }
+}

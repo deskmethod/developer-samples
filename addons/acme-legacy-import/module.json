@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/legacy-import",
+  "name": "Acme Legacy import",
+  "version": "1.0.0",
+  "namespace": "Modules\\Acme\\LegacyImport",
+  "provider": "Modules\\Acme\\LegacyImport\\LegacyImportModule",
+  "type": "addons",
+  "provides": ["addon"],
+  "requires": { "core": "^0.1" }
+}

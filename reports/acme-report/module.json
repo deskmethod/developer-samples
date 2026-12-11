@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/report",
+  "name": "Acme Report",
+  "version": "1.0.0",
+  "type": "reports",
+  "provider": "Modules\\Acme\\Report\\AcmeReportModule",
+  "requires": { "core": "^0.1", "api": "^1" }
+}

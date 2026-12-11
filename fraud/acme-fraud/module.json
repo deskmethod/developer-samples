@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/fraud",
+  "name": "Acme Fraud",
+  "version": "1.0.0",
+  "type": "fraud",
+  "provider": "Modules\\Acme\\Fraud\\AcmeFraudModule",
+  "requires": { "core": "^0.1", "api": "^1", "contracts": { "fraud": "^1" } },
+  "settings": {
+    "api_key": { "type": "password", "label": "API key", "required": true }
+  }
+}

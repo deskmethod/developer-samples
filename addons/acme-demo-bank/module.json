@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/demo-bank",
+  "name": "Acme Demo Bank",
+  "version": "1.0.0",
+  "namespace": "Modules\\Acme\\DemoBank",
+  "provider": "Modules\\Acme\\DemoBank\\DemoBankModule",
+  "type": "addons",
+  "provides": ["addon"],
+  "requires": { "core": "^0.1" }
+}

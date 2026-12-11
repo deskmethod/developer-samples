@@ -1,0 +1,12 @@
+{
+  "id": "acme/mail",
+  "name": "Acme Mail",
+  "version": "1.0.0",
+  "description": "Sends every e-mail through the Acme Mail API.",
+  "type": "mail",
+  "provider": "Modules\\Acme\\Mail\\AcmeMailModule",
+  "requires": { "core": "^0.1", "api": "^1", "contracts": { "mail": "^1" } },
+  "settings": {
+    "api_key": { "type": "password", "label": "API key", "required": true }
+  }
+}
