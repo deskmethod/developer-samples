@@ -1,0 +1,11 @@
+{
+    "label": "Hardware token",
+    "description": "A key-fob token that shows a new six-digit code at each press.",
+    "enrol": "Type the seed printed on the token's card, then press the token's button and type the code.",
+    "seed": "Seed (Base32)",
+    "code": "Code shown on the token",
+    "name": "Name (optional)",
+    "press": "Press your token's button and type the code.",
+    "bad_seed": "This seed is not a Base32 key of at least 16 characters.",
+    "bad_code": "This code does not match the seed. Press the button again and type the new code."
+}

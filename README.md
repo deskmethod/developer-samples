@@ -16,6 +16,9 @@ Minimal, working modules and themes for [DeskMethod](https://deskmethod.com), on
 | [`reports/acme-report`](reports/acme-report) | Report | [Reports](https://developers.deskmethod.com/module-types/reports) |
 | [`addons/acme-demo-bank`](addons/acme-demo-bank) | Billing extension (bank feed) | [Billing extensions](https://developers.deskmethod.com/module-types/billing-extensions) |
 | [`addons/acme-legacy-import`](addons/acme-legacy-import) | Importer | [Importers](https://developers.deskmethod.com/module-types/importers) |
+| [`addons/acme-survey`](addons/acme-survey) | Checkout step (addon) | [Order forms](https://developers.deskmethod.com/hooks/order-forms#add-a-checkout-step) |
+| [`addons/acme-hotp`](addons/acme-hotp) | Two-factor method (addon) | [Two-factor methods](https://developers.deskmethod.com/hooks/two-factor-methods) |
+| [`addons/acme-captcha`](addons/acme-captcha) | Captcha provider (addon) | [Captcha providers](https://developers.deskmethod.com/hooks/captcha-drivers) |
 | [`themes/acme-child`](themes/acme-child) | Client theme (child of Forma) | [Child themes](https://developers.deskmethod.com/themes/child-themes) |
 
 A driver module is `module.json` plus one driver class. An addon is `module.json` plus one module class.

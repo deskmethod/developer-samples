@@ -1,0 +1,11 @@
+{
+  "title": "Comment nous avez-vous connus ?",
+  "details": "Précisez",
+  "details_required": "Précisez où vous nous avez connus.",
+  "sources": {
+    "search": "Un moteur de recherche",
+    "friend": "Un ami ou un collègue",
+    "social": "Les réseaux sociaux",
+    "other": "Ailleurs"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/survey",
+  "name": "Checkout survey",
+  "version": "1.0.0",
+  "namespace": "Modules\\Acme\\Survey",
+  "provider": "Modules\\Acme\\Survey\\SurveyModule",
+  "type": "addons",
+  "provides": ["addon"],
+  "requires": { "core": "^0.1" }
+}

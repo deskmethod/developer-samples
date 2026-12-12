@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developers.deskmethod.com/schemas/module.schema.json",
+  "id": "acme/captcha",
+  "name": "Acme Captcha",
+  "version": "1.0.0",
+  "namespace": "Modules\\Acme\\Captcha",
+  "provider": "Modules\\Acme\\Captcha\\CaptchaModule",
+  "type": "addons",
+  "provides": ["addon"],
+  "requires": { "core": "^0.1" }
+}

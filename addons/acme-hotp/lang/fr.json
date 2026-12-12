@@ -1,0 +1,11 @@
+{
+    "label": "Jeton matériel",
+    "description": "Un porte-clés qui affiche un nouveau code à six chiffres à chaque pression.",
+    "enrol": "Saisissez la graine imprimée sur la carte du jeton, puis appuyez sur son bouton et tapez le code.",
+    "seed": "Graine (Base32)",
+    "code": "Code affiché par le jeton",
+    "name": "Nom (facultatif)",
+    "press": "Appuyez sur le bouton de votre jeton et tapez le code.",
+    "bad_seed": "Cette graine n’est pas une clé Base32 d’au moins 16 caractères.",
+    "bad_code": "Ce code ne correspond pas à la graine. Appuyez de nouveau sur le bouton et tapez le nouveau code."
+}
